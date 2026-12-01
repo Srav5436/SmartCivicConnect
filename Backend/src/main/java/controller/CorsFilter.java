@@ -34,7 +34,9 @@ public class CorsFilter implements Filter {
         String origin = request.getHeader("Origin");
 
         if (origin != null
-                && (origin.equals("http://localhost:5500") || origin.equals("http://127.0.0.1:5500"))) {
+        && (origin.equals("http://localhost:5500")
+        || origin.equals("http://127.0.0.1:5500")
+        || origin.equals("https://smartcivicconnect-1rnz.onrender.com"))) { {
             response.setHeader("Access-Control-Allow-Origin", origin);
             response.setHeader("Access-Control-Allow-Credentials", "true");
             response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
