@@ -1,7 +1,7 @@
 // ===== main.js : shared code used by every page =====
 
 // Backend base URL (Tomcat running from Eclipse)
-var API_BASE = "http://localhost:8082/SmartCivicConnect";
+var API_BASE = "https://smart-civic-connect-backend-a9re.onrender.com";
 
 // ---------- Toast message (success / error / info) ----------
 function showToast(message, type) {
