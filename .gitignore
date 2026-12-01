@@ -1,0 +1,22 @@
+# Database credentials
+.env
+**/.env
+
+# Database backup files
+*.sql
+
+# Java generated files
+**/build/
+**/bin/
+**/target/
+*.class
+*.log
+
+# Eclipse workspace files
+.metadata/
+Servers/
+
+# Private uploaded files
+Backend/staff-uploads/
+Backend/uploads/
+Frontend/uploads/

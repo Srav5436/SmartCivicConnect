@@ -1,0 +1,25 @@
+/* ===== Responsive rules ===== */
+@media (max-width: 900px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 680px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--navy);
+        padding: 16px 0;
+        gap: 14px;
+    }
+    .nav-links.open { display: flex; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 60px 0; }
+}

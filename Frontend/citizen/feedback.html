@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <div class="panel form-panel">
+            <h1 class="page-title">Give Feedback</h1>
+            <p class="page-sub">Tell us how the resolution went</p>
+
+            <p id="noComplaintMsg" style="display:none;" class="error-text">You have no resolved complaints waiting for feedback.</p>
+
+            <form onsubmit="submitFeedback(event)" novalidate>
+                <div class="form-group">
+                    <label for="complaintCode">Resolved Complaint</label>
+                    <select id="complaintCode" name="complaintCode"><option value="">-- Select --</option></select>
+                    <div class="error-text" id="codeError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="rating">Rating</label>
+                    <select id="rating" name="rating">
+                        <option value="">-- Select --</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Very poor</option>
+                    </select>
+                    <div class="error-text" id="ratingError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="comments">Comments</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Your comments (optional)"></textarea>
+                </div>
+                <button type="submit" id="feedbackBtn" class="btn btn-primary btn-block">Submit Feedback</button>
+            </form>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script src="../js/citizen.js"></script>
+    <script>
+        loadNavbar("citizen", "../");
+        loadFeedbackPage();
+    </script>
+</body>
+</html>

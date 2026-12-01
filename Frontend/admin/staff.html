@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <h1 class="page-title">Manage Staff</h1>
+        <p class="page-sub">Each staff member belongs to one department</p>
+
+        <div class="panel">
+            <h3>Add Staff Member</h3>
+            <form id="staffForm" onsubmit="addStaff(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName"></div>
+                    <div class="form-group"><label for="email">Email</label><input type="email" id="email"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="phone">Phone</label><input type="text" id="phone" maxlength="10"></div>
+                    <div class="form-group"><label for="designation">Designation</label><input type="text" id="designation"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departmentId">Department</label>
+                        <select id="departmentId"><option value="">-- Select --</option></select>
+                    </div>
+                    <div class="form-group"><label for="password">Password</label><input type="password" id="password"></div>
+                </div>
+                <div class="error-text" id="staffError"></div>
+                <button type="submit" class="btn btn-primary">Add Staff</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>All Staff</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Phone</th></tr></thead>
+                    <tbody id="staffRows"><tr><td colspan="5" class="empty-row">Loading...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        loadNavbar("admin", "../");
+        loadStaffPage();
+    </script>
+</body>
+</html>

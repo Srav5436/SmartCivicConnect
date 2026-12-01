@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Update - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <h1 class="page-title">Work Update — <span id="codeLabel"></span></h1>
+        <p class="page-sub"><a href="dashboard.html">← Back to dashboard</a></p>
+
+        <div class="panel form-panel">
+            <h3>Add work update</h3>
+            <form id="workForm" onsubmit="submitWorkUpdate(event)" novalidate>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="">-- Select --</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="RESOLVED">Resolved</option>
+                    </select>
+                    <div class="error-text" id="statusError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="remarks">Work description / remarks</label>
+                    <textarea id="remarks" rows="4" placeholder="What work was done?"></textarea>
+                    <div class="error-text" id="remarksError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="image">Work progress photo (optional)</label>
+                    <input type="file" id="image" accept=".jpg,.jpeg,.png">
+                    <div class="small-note">JPG or PNG, maximum 2 MB</div>
+                    <div class="error-text" id="imageError"></div>
+                </div>
+                <button type="submit" id="updateBtn" class="btn btn-primary btn-block">Save Update</button>
+            </form>
+        </div>
+
+        <div id="detailsArea" style="display:none;">
+            <div class="panel"><h3>Complaint</h3><div id="complaintBox"></div></div>
+            <div class="panel"><h3>Work History</h3><div id="historyBox"></div></div>
+            <div class="panel"><h3>Images</h3><div id="imageBox"></div></div>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script src="../js/staff.js"></script>
+    <script>
+        loadNavbar("staff", "../");
+        loadWorkUpdatePage();
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <h1 class="page-title">Welcome, <span id="staffName"></span></h1>
+        <p class="page-sub">Department: <strong id="deptName"></strong></p>
+
+        <div class="stats">
+            <div class="stat-card navy"><div class="num" id="totalCount">0</div><div class="label">Total Assigned</div></div>
+            <div class="stat-card orange"><div class="num" id="assignedCount">0</div><div class="label">Not Started</div></div>
+            <div class="stat-card"><div class="num" id="progressCount">0</div><div class="label">In Progress</div></div>
+            <div class="stat-card green"><div class="num" id="resolvedCount">0</div><div class="label">Resolved</div></div>
+        </div>
+
+        <div class="panel">
+            <h3>Complaints assigned to my department</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Category</th><th>Area</th><th>Landmark</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="complaintRows"><tr><td colspan="7" class="empty-row">Loading...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script src="../js/staff.js"></script>
+    <script>
+        loadNavbar("staff", "../");
+        loadStaffDashboard();
+    </script>
+</body>
+</html>

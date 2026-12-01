@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <h1 class="page-title">Track Complaint</h1>
+        <p class="page-sub">Enter your complaint ID (for example SCC1001). You must be logged in.</p>
+
+        <div class="panel">
+            <form onsubmit="trackFromForm(event)" class="toolbar" novalidate>
+                <div class="form-group">
+                    <label for="complaintCode">Complaint ID</label>
+                    <input type="text" id="complaintCode" placeholder="SCC1001">
+                    <div class="error-text" id="codeError"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Track</button>
+            </form>
+        </div>
+
+        <div id="detailsArea" style="display:none;">
+            <div class="panel"><h3>Complaint Details</h3><div id="complaintBox"></div></div>
+            <div class="panel"><h3>Status History and Staff Updates</h3><div id="historyBox"></div></div>
+            <div class="panel"><h3>Images</h3><div id="imageBox"></div></div>
+            <div id="feedbackLink"></div>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script src="../js/citizen.js"></script>
+    <script>
+        loadNavbar("citizen", "../");
+        loadTrackPage();
+    </script>
+</body>
+</html>

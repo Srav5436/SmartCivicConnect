@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - Smart Civic Connect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="page"><div class="container">
+        <div class="panel form-panel">
+            <h1 class="page-title">Submit a Complaint</h1>
+            <p class="page-sub">Tell us about the problem in your area</p>
+
+            <form id="complaintForm" onsubmit="submitComplaint(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">-- Select --</option>
+                            <option>Pothole</option>
+                            <option>Street Light</option>
+                            <option>Water Leakage</option>
+                            <option>Garbage</option>
+                            <option>Drainage</option>
+                            <option>Power Cut</option>
+                            <option>Other</option>
+                        </select>
+                        <div class="error-text" id="categoryError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority">
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="locationId">Area</label>
+                    <select id="locationId" name="locationId"><option value="">-- Select area --</option></select>
+                    <div class="error-text" id="locationError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="landmark">Landmark</label>
+                    <input type="text" id="landmark" name="landmark" placeholder="Near bus stop, temple, mall...">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Describe the problem clearly"></textarea>
+                    <div class="error-text" id="descriptionError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Photo (optional)</label>
+                    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png">
+                    <div class="small-note">JPG or PNG, maximum 2 MB</div>
+                    <div class="error-text" id="imageError"></div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-block">Submit Complaint</button>
+            </form>
+
+            <div id="resultBox"></div>
+        </div>
+    </div></div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/complaint.js"></script>
+    <script>
+        loadNavbar("citizen", "../");
+        loadLocations("locationId");
+    </script>
+</body>
+</html>
